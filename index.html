@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZRS – Mobiles &amp; Accessories | Dubai</title>
+  <style>
+    :root {
+      --obsidian: #0c0b0a;
+      --obsidian-card: #161412;
+      --obsidian-elevated: #1f1c18;
+      --gold: #d4af37;
+      --gold-soft: #e6cb73;
+      --ivory: #f6f1e7;
+      --muted: #b5ab9b;
+      --border: rgba(212, 175, 55, 0.28);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: radial-gradient(circle at top, #1d1914 0%, var(--obsidian) 58%);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(12, 11, 10, 0.88);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-title { font-size: 1.05rem; font-weight: 700; letter-spacing: 0.08em; color: var(--gold-soft); text-transform: uppercase; }
+    .brand-sub { font-size: 0.75rem; color: var(--muted); letter-spacing: 0.06em; }
+    .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+
+    button {
+      cursor: pointer;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--obsidian-elevated);
+      color: var(--ivory);
+      transition: 0.2s ease;
+    }
+
+    button:hover { border-color: var(--gold); color: var(--gold-soft); }
+    button.primary { background: linear-gradient(135deg, var(--gold), var(--gold-soft)); color: #12100d; border: none; }
+
+    .hero {
+      max-width: 1120px;
+      margin: 28px auto 12px;
+      padding: 0 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .hero h1 { font-size: clamp(1.6rem, 3vw, 2.4rem); font-weight: 700; color: var(--ivory); }
+    .hero p { color: var(--muted); max-width: 580px; font-size: 0.95rem; }
+
+    .grid {
+      max-width: 1120px;
+      margin: 20px auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--obsidian-card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.45);
+    }
+
+    .card-media {
+      background: #121110;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.14);
+    }
+
+    .card-media img { width: 100%; height: 220px; object-fit: contain; }
+    .card-body { padding: 18px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+
+    .tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-soft);
+      border: 1px solid var(--border);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .card-title { font-size: 1.2rem; font-weight: 700; }
+    .card-spec { font-size: 0.88rem; color: var(--muted); }
+    .price-row { margin-top: auto; padding-top: 10px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .price { font-size: 1.15rem; font-weight: 700; color: var(--gold-soft); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: 100%;
+      max-width: 520px;
+      background: var(--obsidian-card);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal h2 { font-size: 1.15rem; color: var(--gold-soft); }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--obsidian);
+      color: var(--ivory);
+      font-size: 0.92rem;
+    }
+
+    .queue-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--obsidian-elevated);
+    }
+
+    .row-actions { display: flex; gap: 8px; }
+    .hidden { display: none; }
+    .status-note { font-size: 0.82rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg width="38" height="38" viewBox="0 0 64 64" aria-label="ZRS Royal Signet">
+        <circle cx="32" cy="32" r="29" fill="#141210" stroke="#d4af37" stroke-width="2.5" />
+        <path d="M18 18 L24 11 L32 17 L40 11 L46 18 Z" fill="#e6cb73" />
+        <text x="32" y="42" text-anchor="middle" fill="#f6f1e7" font-size="16" font-weight="700" font-family="Georgia, serif">ZRS</text>
+      </svg>
+      <div>
+        <div class="brand-title">ZRS – Mobiles &amp; Accessories</div>
+        <div class="brand-sub">Dubai Luxury Edition</div>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="openSellBtn">+ Sell Item</button>
+      <button type="button" id="openAdminBtn">Admin Vault</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div>
+      <h1>Curated Stock. Direct WhatsApp Desk.</h1>
+      <p>Standardized 128GB Dubai catalog with Firebase-backed approvals and instant WhatsApp ordering.</p>
+    </div>
+    <div class="status-note" id="syncStatus">Syncing catalog...</div>
+  </section>
+
+  <main class="grid" id="catalogGrid"></main>
+
+  <div class="modal-backdrop" id="sellModal">
+    <div class="modal">
+      <h2>Submit Listing for Approval</h2>
+      <input type="text" id="sellName" placeholder="Model Name (e.g. iPhone 13 128GB)" />
+      <select id="sellCategory">
+        <option value="Mobiles">Mobiles</option>
+        <option value="Accessories">Accessories</option>
+      </select>
+      <input type="text" id="sellSpec" placeholder="Spec (e.g. 128GB • A15 Bionic)" />
+      <input type="number" id="sellPrice" placeholder="Price in AED" />
+      <input type="text" id="sellImage" placeholder="Image path (e.g. assets/iphone-13.jpg)" />
+      <div class="row-actions">
+        <button type="button" class="primary" id="submitSellBtn">Submit Pending</button>
+        <button type="button" data-close="sellModal">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="adminModal">
+    <div class="modal">
+      <h2>Admin Vault</h2>
+      <div id="adminAuthBox">
+        <input type="password" id="adminPinInput" placeholder="Enter Owner PIN" />
+        <div class="row-actions" style="margin-top:10px;">
+          <button type="button" class="primary" id="unlockAdminBtn">Unlock</button>
+          <button type="button" data-close="adminModal">Close</button>
+        </div>
+      </div>
+      <div id="adminQueueBox" class="hidden">
+        <div id="pendingList"></div>
+        <div class="row-actions" style="margin-top:12px;">
+          <button type="button" data-close="adminModal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getDatabase, ref, push, set, update, onValue, query, orderByChild, equalTo
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const STORE_WHATSAPP_NUMBER = "971566467587";
+    const OWNER_ADMIN_PIN = "160819";
+
+    // Apni Firebase project config yahan paste karo
+    const firebaseConfig = {
+      apiKey: "YOUR_FIREBASE_API_KEY",
+      authDomain: "YOUR_PROJECT.firebaseapp.com",
+      databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+      projectId: "YOUR_PROJECT",
+      storageBucket: "YOUR_PROJECT.appspot.com",
+      messagingSenderId: "YOUR_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const firebaseReady = !firebaseConfig.apiKey.startsWith("YOUR_");
+    let db = null;
+    if (firebaseReady) {
+      const app = initializeApp(firebaseConfig);
+      db = getDatabase(app);
+    }
+
+    const makeFallback = (label, strokeColor, dualDiagonal) => {
+      const cam2 = dualDiagonal
+        ? `<circle cx="298" cy="196" r="25" fill="#0b0a09" stroke="${strokeColor}" stroke-width="3"/>`
+        : `<circle cx="250" cy="198" r="25" fill="#0b0a09" stroke="${strokeColor}" stroke-width="3"/>`;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600"><rect width="600" height="600" fill="#121110"/><rect x="195" y="80" width="210" height="440" rx="28" fill="#1d1a16" stroke="${strokeColor}" stroke-width="4"/><circle cx="250" cy="140" r="25" fill="#0b0a09" stroke="${strokeColor}" stroke-width="3"/>${cam2}<text x="300" y="562" text-anchor="middle" fill="#f6f1e7" font-family="sans-serif" font-size="24" font-weight="600">${label}</text></svg>`;
+      return "data:image/svg+xml;utf8," + encodeURIComponent(svg);
+    };
+
+    const baseProducts = [
+      {
+        id: "ip11-128",
+        name: "iPhone 11",
+        tag: "Entry Pick",
+        category: "Mobiles",
+        spec: "128GB • A13 Bionic • LCD",
+        price: 769,
+        image: "assets/iphone-11.jpg",
+        fallbackImage: makeFallback("iPhone 11 • 128GB", "#d4af37", false)
+      },
+      {
+        id: "ip12-128",
+        name: "iPhone 12",
+        tag: "Value Upgrade",
+        category: "Mobiles",
+        spec: "128GB • A14 Bionic • OLED 5G",
+        price: 849,
+        image: "assets/iphone-12.jpg",
+        fallbackImage: makeFallback("iPhone 12 • 128GB", "#e6cb73", false)
+      },
+      {
+        id: "ip13-128",
+        name: "iPhone 13",
+        tag: "Best All-Rounder",
+        category: "Mobiles",
+        spec: "128GB • A15 Bionic • Bright OLED 5G",
+        price: 1300,
+        image: "assets/iphone-13.jpg",
+        fallbackImage: makeFallback("iPhone 13 • 128GB", "#f5d77f", true)
+      }
+    ];
+
+    let approvedListings = [];
+    let pendingListings = [];
+    let adminUnlocked = false;
+
+    const LOCAL_PENDING_KEY = "zrs_pending_fallback_v1";
+    const getLocalPending = () => JSON.parse(localStorage.getItem(LOCAL_PENDING_KEY) || "[]");
+    const setLocalPending = (items) => localStorage.setItem(LOCAL_PENDING_KEY, JSON.stringify(items));
+
+    window.orderOnWhatsApp = (item) => {
+      const msg = encodeURIComponent(
+        `Hello ZRS – Mobiles & Accessories, I want to order ${item.name} (${item.spec}) — AED ${item.price}.`
+      );
+      window.open(`https://wa.me/${STORE_WHATSAPP_NUMBER}?text=${msg}`, "_blank", "noopener");
+    };
+
+    function renderCatalog() {
+      const merged = [...baseProducts, ...approvedListings];
+      const grid = document.getElementById("catalogGrid");
+      grid.innerHTML = merged.map((item) => {
+        const fb = item.fallbackImage || makeFallback(item.name, "#d4af37", true);
+        const safeItem = JSON.stringify({
+          name: item.name,
+          spec: item.spec,
+          price: item.price
+        }).replace(/'/g, "&#39;");
+        return `
+          <article class="card">
+            <div class="card-media">
+              <img
+                src="${item.image}"
+                alt="${item.name} 128GB"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fb}';"
+              />
+            </div>
+            <div class="card-body">
+              <span class="tag">${item.tag || item.category || "Mobiles"}</span>
+              <h3 class="card-title">${item.name}</h3>
+              <p class="card-spec">${item.spec}</p>
+              <div class="price-row">
+                <span class="price">AED ${Number(item.price).toLocaleString()}</span>
+                <button type="button" class="primary" onclick='orderOnWhatsApp(${safeItem})'>Order on WhatsApp</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPendingQueue() {
+      const list = document.getElementById("pendingList");
+      if (!pendingListings.length) {
+        list.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;">No pending submissions.</p>`;
+        return;
+      }
+      list.innerHTML = pendingListings.map((item) => `
+        <div class="queue-item">
+          <div>
+            <strong>${item.name}</strong>
+            <div style="font-size:0.8rem;color:var(--muted);">AED ${item.price} • ${item.spec}</div>
+          </div>
+          <div class="row-actions">
+            <button type="button" class="primary" onclick="approveListing('${item.id}')">Approve</button>
+            <button type="button" onclick="rejectListing('${item.id}')">Reject</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function startFirebaseSync() {
+      const statusEl = document.getElementById("syncStatus");
+      if (!firebaseReady || !db) {
+        statusEl.textContent = "Local queue active (add Firebase config)";
+        pendingListings = getLocalPending();
+        renderCatalog();
+        return;
+      }
+
+      statusEl.textContent = "Firebase Live Sync";
+      const approvedQuery = query(ref(db, "listings"), orderByChild("status"), equalTo("approved"));
+      onValue(approvedQuery, (snap) => {
+        const val = snap.val() || {};
+        approvedListings = Object.entries(val).map(([id, data]) => ({ id, ...data }));
+        renderCatalog();
+      });
+    }
+
+    function loadPendingForAdmin() {
+      if (!firebaseReady || !db) {
+        pendingListings = getLocalPending();
+        renderPendingQueue();
+        return;
+      }
+      const pendingQuery = query(ref(db, "listings"), orderByChild("status"), equalTo("pending"));
+      onValue(pendingQuery, (snap) => {
+        const val = snap.val() || {};
+        pendingListings = Object.entries(val).map(([id, data]) => ({ id, ...data }));
+        if (adminUnlocked) renderPendingQueue();
+      });
+    }
+
+    window.approveListing = async (id) => {
+      if (!firebaseReady || !db) {
+        const next = getLocalPending();
+        const idx = next.findIndex((x) => x.id === id);
+        if (idx >= 0) {
+          const [item] = next.splice(idx, 1);
+          setLocalPending(next);
+          approvedListings.push({ ...item, status: "approved" });
+          pendingListings = next;
+          renderCatalog();
+          renderPendingQueue();
+        }
+        return;
+      }
+      await update(ref(db, `listings/${id}`), { status: "approved" });
+    };
+
+    window.rejectListing = async (id) => {
+      if (!firebaseReady || !db) {
+        const next = getLocalPending().filter((x) => x.id !== id);
+        setLocalPending(next);
+        pendingListings = next;
+        renderPendingQueue();
+        return;
+      }
+      await update(ref(db, `listings/${id}`), { status: "rejected" });
+    };
+
+    document.getElementById("openSellBtn").onclick = () => document.getElementById("sellModal").classList.add("open");
+    document.getElementById("openAdminBtn").onclick = () => {
+      adminUnlocked = false;
+      document.getElementById("adminAuthBox").classList.remove("hidden");
+      document.getElementById("adminQueueBox").classList.add("hidden");
+      document.getElementById("adminPinInput").value = "";
+      document.getElementById("adminModal").classList.add("open");
+    };
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.onclick = () => document.getElementById(btn.dataset.close).classList.remove("open");
+    });
+
+    document.getElementById("submitSellBtn").onclick = async () => {
+      const name = document.getElementById("sellName").value.trim();
+      const category = document.getElementById("sellCategory").value;
+      const spec = document.getElementById("sellSpec").value.trim() || "128GB";
+      const price = Number(document.getElementById("sellPrice").value);
+      const image = document.getElementById("sellImage").value.trim() || "assets/iphone-13.jpg";
+      if (!name || !price) return;
+
+      const payload = { name, category, spec, price, image, status: "pending", createdAt: Date.now() };
+      if (!firebaseReady || !db) {
+        const next = getLocalPending();
+        next.push({ id: "sub-" + Date.now(), ...payload });
+        setLocalPending(next);
+        pendingListings = next;
+      } else {
+        const newRef = push(ref(db, "listings"));
+        await set(newRef, payload);
+      }
+
+      document.getElementById("sellModal").classList.remove("open");
+      document.getElementById("sellName").value = "";
+      document.getElementById("sellSpec").value = "";
+      document.getElementById("sellPrice").value = "";
+      document.getElementById("sellImage").value = "";
+    };
+
+    document.getElementById("unlockAdminBtn").onclick = () => {
+      const pin = document.getElementById("adminPinInput").value.trim();
+      if (pin !== OWNER_ADMIN_PIN) return;
+      adminUnlocked = true;
+      document.getElementById("adminAuthBox").classList.add("hidden");
+      document.getElementById("adminQueueBox").classList.remove("hidden");
+      loadPendingForAdmin();
+    };
+
+    renderCatalog();
+    startFirebaseSync();
+  </script>
+</body>
+</html>
